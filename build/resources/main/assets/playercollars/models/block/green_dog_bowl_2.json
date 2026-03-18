@@ -1,6 +1,0 @@
-{
-  "parent": "playercollars:block/red_dog_bowl_2",
-  "textures": {
-    "particle": "minecraft:block/green_terracotta"
-  }
-}

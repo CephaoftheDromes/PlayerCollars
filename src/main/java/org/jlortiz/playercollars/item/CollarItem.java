@@ -21,6 +21,9 @@ import org.jetbrains.annotations.Nullable;
 import org.jlortiz.playercollars.PlayerCollarsMod;
 import org.jlortiz.playercollars.client.screen.CollarDyeScreen;
 import org.jlortiz.playercollars.util.NbtUtil;
+import org.jlortiz.playercollars.enchantment.HealingEnchantment;
+import org.jlortiz.playercollars.enchantment.SpikedEnchantment;
+import org.jlortiz.playercollars.enchantment.TightLeashEnchantment;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurio;
 
@@ -39,8 +42,9 @@ public class CollarItem extends Item implements DyeableLeatherItem {
 
     public static boolean isAcceptableEnchantment(Enchantment enchantment) {
         return enchantment instanceof BindingCurseEnchantment ||
-               enchantment == Enchantments.LOYALTY ||
-               enchantment instanceof ThornsEnchantment ||
+               enchantment instanceof HealingEnchantment ||
+               enchantment instanceof TightLeashEnchantment ||
+               enchantment instanceof SpikedEnchantment ||
                enchantment instanceof MendingEnchantment;
     }
 
@@ -54,19 +58,18 @@ public class CollarItem extends Item implements DyeableLeatherItem {
             public void curioTick(SlotContext slotContext) {
                 LivingEntity entity = slotContext.entity();
                 if (entity.level().isClientSide) return;
-                if (EnchantmentHelper.getItemEnchantmentLevel(Enchantments.MENDING, stack) > 0) {
-                    var owner = NbtUtil.getDeedOwner(stack);
-                    if (owner == null || owner.uuid().equals(entity.getUUID())) return;
-                    Player own = entity.level().getPlayerByUUID(owner.uuid());
-                    if (own != null && own.distanceToSqr(entity) < 256)
-                        entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 40, 0, false, false, false));
+                int healingLevel = EnchantmentHelper.getItemEnchantmentLevel(
+                        PlayerCollarsMod.HEALING_ENCHANTMENT.get(), stack);
+                if (healingLevel > 0) {
+                    HealingEnchantment.tick(entity, stack, healingLevel);
                 }
             }
 
             @Override
             public Multimap<Attribute, AttributeModifier> getAttributeModifiers(SlotContext slotContext, UUID uuid) {
                 var modifiers = ICurio.super.getAttributeModifiers(slotContext, uuid);
-                int loyalty = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.LOYALTY, stack);
+                int loyalty = EnchantmentHelper.getItemEnchantmentLevel(
+                        PlayerCollarsMod.TIGHT_LEASH_ENCHANTMENT.get(), stack);
                 modifiers.put(PlayerCollarsMod.ATTR_LEASH_DISTANCE.get(),
                         new AttributeModifier(uuid, CollarItem.this.getDescriptionId(), -loyalty,
                                 AttributeModifier.Operation.ADDITION));
@@ -86,6 +89,9 @@ public class CollarItem extends Item implements DyeableLeatherItem {
             }
         };
     }
+
+    @Override
+    public boolean isEnchantable(net.minecraft.world.item.ItemStack stack) { return true; }
 
     @Override
     public int getEnchantmentValue() { return 60; }

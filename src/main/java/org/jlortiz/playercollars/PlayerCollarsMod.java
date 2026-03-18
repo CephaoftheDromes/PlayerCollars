@@ -49,6 +49,11 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.item.enchantment.EnchantmentCategory;
+import org.jlortiz.playercollars.enchantment.AudibleEnchantment;
+import org.jlortiz.playercollars.enchantment.HealingEnchantment;
+import org.jlortiz.playercollars.enchantment.SpikedEnchantment;
+import org.jlortiz.playercollars.enchantment.TightLeashEnchantment;
 import org.jlortiz.playercollars.block.DogBedBlock;
 import org.jlortiz.playercollars.block.DogBowlBlock;
 import org.jlortiz.playercollars.block.InvisibleFenceBlock;
@@ -73,6 +78,13 @@ public class PlayerCollarsMod {
     public static final String MOD_ID = "playercollars";
 
     // ---- Deferred Registers ----
+    public static final EnchantmentCategory COLLAR_ENCHANTABLE = EnchantmentCategory.create(
+            "PLAYERCOLLARS_COLLAR", item -> item instanceof org.jlortiz.playercollars.item.CollarItem);
+        public static final EnchantmentCategory CLICKER_ENCHANTABLE = EnchantmentCategory.create(
+            "PLAYERCOLLARS_CLICKER", item -> item instanceof org.jlortiz.playercollars.item.ClickerItem);
+        public static final DeferredRegister<net.minecraft.world.item.enchantment.Enchantment> ENCHANTMENTS =
+            DeferredRegister.create(net.minecraftforge.registries.ForgeRegistries.ENCHANTMENTS, MOD_ID);
+
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MOD_ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MOD_ID);
@@ -96,6 +108,15 @@ public class PlayerCollarsMod {
             () -> new RangedAttribute("attribute.playercollars.leash_distance", 4, 2, 16).setSyncable(true));
 
     // ---- Items ----
+    public static final RegistryObject<HealingEnchantment> HEALING_ENCHANTMENT =
+            ENCHANTMENTS.register("regeneration", HealingEnchantment::new);
+    public static final RegistryObject<TightLeashEnchantment> TIGHT_LEASH_ENCHANTMENT =
+            ENCHANTMENTS.register("short_leash", TightLeashEnchantment::new);
+    public static final RegistryObject<SpikedEnchantment> SPIKED_ENCHANTMENT =
+            ENCHANTMENTS.register("thorns", SpikedEnchantment::new);
+    public static final RegistryObject<AudibleEnchantment> AUDIBLE_ENCHANTMENT =
+            ENCHANTMENTS.register("clicker", AudibleEnchantment::new);
+
     public static final RegistryObject<CollarItem> COLLAR_ITEM = ITEMS.register("collar", () -> new CollarItem(false));
     public static final RegistryObject<CollarItem> TAGLESS_COLLAR_ITEM = ITEMS.register("tagless_collar", () -> new CollarItem(true));
     public static final RegistryObject<ClickerItem> CLICKER_ITEM = ITEMS.register("clicker", ClickerItem::new);
@@ -224,6 +245,7 @@ public class PlayerCollarsMod {
     public PlayerCollarsMod() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(modBus);
+        ENCHANTMENTS.register(modBus);
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         SOUNDS.register(modBus);

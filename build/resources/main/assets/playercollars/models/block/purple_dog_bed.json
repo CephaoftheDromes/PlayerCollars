@@ -1,6 +1,0 @@
-{
-  "parent": "playercollars:block/white_dog_bed",
-  "textures": {
-    "particle": "minecraft:block/purple_wool"
-  }
-}

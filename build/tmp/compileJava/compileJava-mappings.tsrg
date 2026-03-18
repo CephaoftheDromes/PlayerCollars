@@ -1,6 +1,0 @@
-org/jlortiz/playercollars/leash/mixin/MixinServerPlayerEntity connection f_8906_
-org/jlortiz/playercollars/mixin/ClientPlayerInteractionManagerMixin minecraft f_105189_
-org/jlortiz/playercollars/mixin/PlayerEntityMixin inventory f_36093_
-org/jlortiz/playercollars/leash/mixin/MixinServerPlayerEntity hasDisconnected ()Z m_9232_
-org/jlortiz/playercollars/leash/mixin/MixinServerPlayerEntity serverLevel ()Lnet/minecraft/server/level/ServerLevel; m_284548_
-org/jlortiz/playercollars/mixin/PlayerEntityMixin drop (Lnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/world/entity/item/ItemEntity; m_36176_

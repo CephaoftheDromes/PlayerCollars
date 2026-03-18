@@ -14,6 +14,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.Enchantment;
+import org.jlortiz.playercollars.enchantment.AudibleEnchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.FishingSpeedEnchantment;
 import net.minecraft.world.level.Level;
@@ -35,7 +36,7 @@ public class ClickerItem extends Item implements DyeableLeatherItem {
     }
 
     public static boolean isAcceptableEnchantment(Enchantment enchantment) {
-        return enchantment instanceof FishingSpeedEnchantment; // Lure
+        return enchantment instanceof AudibleEnchantment;
     }
 
     public boolean getForceTurning(ItemStack stack) {
@@ -108,7 +109,7 @@ public class ClickerItem extends Item implements DyeableLeatherItem {
     @Override
     public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {
         if (slot != EquipmentSlot.MAINHAND) return ImmutableMultimap.of();
-        int lure = EnchantmentHelper.getItemEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.FISHING_SPEED, stack);
+        int lure = EnchantmentHelper.getItemEnchantmentLevel(org.jlortiz.playercollars.PlayerCollarsMod.AUDIBLE_ENCHANTMENT.get(), stack);
         if (lure == 0) return ImmutableMultimap.of();
         return ImmutableMultimap.of(PlayerCollarsMod.ATTR_CLICKER_DISTANCE.get(),
                 new AttributeModifier(LURE_CLICKER_DISTANCE_ATTRIBUTE, getDescriptionId(), lure * 4, AttributeModifier.Operation.ADDITION));
