@@ -1,0 +1,118 @@
+{
+  "mappings": {
+    "org/jlortiz/playercollars/leash/mixin/MixinPlayerEntity": {
+      "interactOn(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;": "Lnet/minecraft/world/entity/player/Player;m_36157_(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;",
+      "createAttributes": "Lnet/minecraft/world/entity/player/Player;m_36340_()Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;"
+    },
+    "org/jlortiz/playercollars/leash/mixin/MixinLeashKnotEntity": {
+      "Lnet/minecraft/world/entity/decoration/LeashFenceKnotEntity;discard()V": "Lnet/minecraft/world/entity/decoration/LeashFenceKnotEntity;m_146870_()V",
+      "interact(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;": "Lnet/minecraft/world/entity/decoration/LeashFenceKnotEntity;m_6096_(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;"
+    },
+    "org/jlortiz/playercollars/leash/mixin/MixinServerPlayerEntity": {
+      "startRiding(Lnet/minecraft/world/entity/Entity;Z)Z": "Lnet/minecraft/server/level/ServerPlayer;m_7998_(Lnet/minecraft/world/entity/Entity;Z)Z",
+      "tick()V": "Lnet/minecraft/server/level/ServerPlayer;m_8119_()V"
+    },
+    "org/jlortiz/playercollars/leash/mixin/MixinFireworkRocketItem": {
+      "use(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder;": "Lnet/minecraft/world/item/FireworkRocketItem;m_7203_(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder;"
+    },
+    "org/jlortiz/playercollars/leash/mixin/MixinTridentItem": {
+      "releaseUsing": "Lnet/minecraft/world/item/TridentItem;m_5551_(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;I)V"
+    },
+    "org/jlortiz/playercollars/leash/mixin/MixinTurtleEntity": {
+      "readAdditionalSaveData": "Lnet/minecraft/world/entity/animal/Turtle;m_7378_(Lnet/minecraft/nbt/CompoundTag;)V"
+    },
+    "org/jlortiz/playercollars/mixin/MixinEnchantmentHelper": {
+      "doPostHurtEffects": "Lnet/minecraft/world/item/enchantment/EnchantmentHelper;m_44823_(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/Entity;)V"
+    },
+    "org/jlortiz/playercollars/mixin/MixinEnchantment": {
+      "canEnchant": "Lnet/minecraft/world/item/enchantment/Enchantment;m_6081_(Lnet/minecraft/world/item/ItemStack;)Z"
+    },
+    "org/jlortiz/playercollars/mixin/PlayerEntityMixin": {
+      "Lnet/minecraft/world/entity/player/Player;getAttributeValue(Lnet/minecraft/world/entity/ai/attributes/Attribute;)D": "Lnet/minecraft/world/entity/player/Player;m_21133_(Lnet/minecraft/world/entity/ai/attributes/Attribute;)D",
+      "aiStep": "Lnet/minecraft/world/entity/player/Player;m_8107_()V",
+      "Lnet/minecraft/world/entity/player/Inventory;getDestroySpeed(Lnet/minecraft/world/level/block/state/BlockState;)F": "Lnet/minecraft/world/entity/player/Inventory;m_36020_(Lnet/minecraft/world/level/block/state/BlockState;)F",
+      "attack": "Lnet/minecraft/world/entity/player/Player;m_5706_(Lnet/minecraft/world/entity/Entity;)V",
+      "getDestroySpeed": "Lnet/minecraft/world/entity/player/Player;m_36281_(Lnet/minecraft/world/level/block/state/BlockState;)F",
+      "Lnet/minecraft/world/entity/player/Inventory;tick()V": "Lnet/minecraft/world/entity/player/Inventory;m_36068_()V",
+      "updatePlayerPose": "Lnet/minecraft/world/entity/player/Player;m_7594_()V",
+      "createAttributes": "Lnet/minecraft/world/entity/player/Player;m_36340_()Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;",
+      "Lnet/minecraft/world/entity/player/Player;setPose(Lnet/minecraft/world/entity/Pose;)V": "Lnet/minecraft/world/entity/player/Player;m_20124_(Lnet/minecraft/world/entity/Pose;)V"
+    },
+    "org/jlortiz/playercollars/mixin/ClientPlayerInteractionManagerMixin": {
+      "destroyBlock": "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;m_105267_(Lnet/minecraft/core/BlockPos;)Z",
+      "useItemOn": "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;m_233732_(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;"
+    },
+    "org/jlortiz/playercollars/mixin/MixinBindingCurseEnchantment": {
+      "canEnchant": "Lnet/minecraft/world/item/enchantment/BindingCurseEnchantment;m_6081_(Lnet/minecraft/world/item/ItemStack;)Z"
+    },
+    "org/jlortiz/playercollars/leash/mixin/MixinServerWorld": {
+      "addEntity": "Lnet/minecraft/server/level/ServerLevel;m_8872_(Lnet/minecraft/world/entity/Entity;)Z"
+    },
+    "org/jlortiz/playercollars/mixin/LivingEntityMixin": {
+      "setPosToBed": "Lnet/minecraft/world/entity/LivingEntity;m_21080_(Lnet/minecraft/core/BlockPos;)V"
+    },
+    "org/jlortiz/playercollars/mixin/PlayerRendererMixin": {
+      "renderRightHand(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;)V": "Lnet/minecraft/client/renderer/entity/player/PlayerRenderer;m_117770_(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;)V",
+      "renderLeftHand(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;)V": "Lnet/minecraft/client/renderer/entity/player/PlayerRenderer;m_117813_(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;)V"
+    }
+  },
+  "data": {
+    "searge": {
+      "org/jlortiz/playercollars/leash/mixin/MixinPlayerEntity": {
+        "interactOn(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;": "Lnet/minecraft/world/entity/player/Player;m_36157_(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;",
+        "createAttributes": "Lnet/minecraft/world/entity/player/Player;m_36340_()Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;"
+      },
+      "org/jlortiz/playercollars/leash/mixin/MixinLeashKnotEntity": {
+        "Lnet/minecraft/world/entity/decoration/LeashFenceKnotEntity;discard()V": "Lnet/minecraft/world/entity/decoration/LeashFenceKnotEntity;m_146870_()V",
+        "interact(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;": "Lnet/minecraft/world/entity/decoration/LeashFenceKnotEntity;m_6096_(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;"
+      },
+      "org/jlortiz/playercollars/leash/mixin/MixinServerPlayerEntity": {
+        "startRiding(Lnet/minecraft/world/entity/Entity;Z)Z": "Lnet/minecraft/server/level/ServerPlayer;m_7998_(Lnet/minecraft/world/entity/Entity;Z)Z",
+        "tick()V": "Lnet/minecraft/server/level/ServerPlayer;m_8119_()V"
+      },
+      "org/jlortiz/playercollars/leash/mixin/MixinFireworkRocketItem": {
+        "use(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder;": "Lnet/minecraft/world/item/FireworkRocketItem;m_7203_(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder;"
+      },
+      "org/jlortiz/playercollars/leash/mixin/MixinTridentItem": {
+        "releaseUsing": "Lnet/minecraft/world/item/TridentItem;m_5551_(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;I)V"
+      },
+      "org/jlortiz/playercollars/leash/mixin/MixinTurtleEntity": {
+        "readAdditionalSaveData": "Lnet/minecraft/world/entity/animal/Turtle;m_7378_(Lnet/minecraft/nbt/CompoundTag;)V"
+      },
+      "org/jlortiz/playercollars/mixin/MixinEnchantmentHelper": {
+        "doPostHurtEffects": "Lnet/minecraft/world/item/enchantment/EnchantmentHelper;m_44823_(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/Entity;)V"
+      },
+      "org/jlortiz/playercollars/mixin/MixinEnchantment": {
+        "canEnchant": "Lnet/minecraft/world/item/enchantment/Enchantment;m_6081_(Lnet/minecraft/world/item/ItemStack;)Z"
+      },
+      "org/jlortiz/playercollars/mixin/PlayerEntityMixin": {
+        "Lnet/minecraft/world/entity/player/Player;getAttributeValue(Lnet/minecraft/world/entity/ai/attributes/Attribute;)D": "Lnet/minecraft/world/entity/player/Player;m_21133_(Lnet/minecraft/world/entity/ai/attributes/Attribute;)D",
+        "aiStep": "Lnet/minecraft/world/entity/player/Player;m_8107_()V",
+        "Lnet/minecraft/world/entity/player/Inventory;getDestroySpeed(Lnet/minecraft/world/level/block/state/BlockState;)F": "Lnet/minecraft/world/entity/player/Inventory;m_36020_(Lnet/minecraft/world/level/block/state/BlockState;)F",
+        "attack": "Lnet/minecraft/world/entity/player/Player;m_5706_(Lnet/minecraft/world/entity/Entity;)V",
+        "getDestroySpeed": "Lnet/minecraft/world/entity/player/Player;m_36281_(Lnet/minecraft/world/level/block/state/BlockState;)F",
+        "Lnet/minecraft/world/entity/player/Inventory;tick()V": "Lnet/minecraft/world/entity/player/Inventory;m_36068_()V",
+        "updatePlayerPose": "Lnet/minecraft/world/entity/player/Player;m_7594_()V",
+        "createAttributes": "Lnet/minecraft/world/entity/player/Player;m_36340_()Lnet/minecraft/world/entity/ai/attributes/AttributeSupplier$Builder;",
+        "Lnet/minecraft/world/entity/player/Player;setPose(Lnet/minecraft/world/entity/Pose;)V": "Lnet/minecraft/world/entity/player/Player;m_20124_(Lnet/minecraft/world/entity/Pose;)V"
+      },
+      "org/jlortiz/playercollars/mixin/ClientPlayerInteractionManagerMixin": {
+        "destroyBlock": "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;m_105267_(Lnet/minecraft/core/BlockPos;)Z",
+        "useItemOn": "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;m_233732_(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;"
+      },
+      "org/jlortiz/playercollars/mixin/MixinBindingCurseEnchantment": {
+        "canEnchant": "Lnet/minecraft/world/item/enchantment/BindingCurseEnchantment;m_6081_(Lnet/minecraft/world/item/ItemStack;)Z"
+      },
+      "org/jlortiz/playercollars/leash/mixin/MixinServerWorld": {
+        "addEntity": "Lnet/minecraft/server/level/ServerLevel;m_8872_(Lnet/minecraft/world/entity/Entity;)Z"
+      },
+      "org/jlortiz/playercollars/mixin/LivingEntityMixin": {
+        "setPosToBed": "Lnet/minecraft/world/entity/LivingEntity;m_21080_(Lnet/minecraft/core/BlockPos;)V"
+      },
+      "org/jlortiz/playercollars/mixin/PlayerRendererMixin": {
+        "renderRightHand(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;)V": "Lnet/minecraft/client/renderer/entity/player/PlayerRenderer;m_117770_(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;)V",
+        "renderLeftHand(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;)V": "Lnet/minecraft/client/renderer/entity/player/PlayerRenderer;m_117813_(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;)V"
+      }
+    }
+  }
+}
